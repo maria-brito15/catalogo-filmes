@@ -1,171 +1,99 @@
-# 🎬 Catálogo de Filmes - Trabalho Prático
+# Catálogo de filmes
 
-[English Version Here](README_en.md)
+**Português** · [English](README.en.md)
 
-- **Autoria:** Maria Eduarda de P. Brito  
+Catálogo de filmes interativo, com contas de usuário e painel de administração. O JSON Server simula o back-end a partir de um arquivo JSON.
 
-## 📄 Descrição do Projeto
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 
-Este projeto é um **catálogo de filmes interativo** desenvolvido com **HTML, CSS e JavaScript**, utilizando o **JSON Server** como backend simulado por meio do arquivo `db.json`. A aplicação permite aos usuários navegar, pesquisar e favoritar filmes, além de interagir com diversas funcionalidades modernas de um sistema de catálogo digital.
+## Funcionalidades
 
-## ✅ Funcionalidades
+- Cadastro e login de usuários
+- Pesquisa por título ou categoria
+- Páginas por gênero e por categoria
+- Filmes favoritos e perfil editável
+- Painel de administração para criar, editar e excluir filmes
+- Gráfico com a distribuição dos gêneros
 
-- Página Inicial com destaque para filmes e navegação intuitiva. 
-- Autenticação de Usuário com login, senha e registro.
-- Sistema de Favoritos para salvar filmes preferidos. 
-- Pesquisa de Filmes por título ou categoria.
-- Dashboard para Administrador, com funcionalidades de **CRUD** (Criar, Ler, Atualizar e Deletar).
-- Visualização por **Gêneros e Categorias**, com páginas específicas  .
-- Gráfico de Gêneros com dados visuais sobre a distribuição dos filmes.
-- Perfil do Usuário com imagem e dados editáveis  
+## Tecnologias
 
-## 📁 Estrutura de Pastas
+| Camada | Escolha |
+|---|---|
+| Interface | HTML, CSS e Bootstrap 5.3 |
+| Lógica | JavaScript, sem framework |
+| Gráfico | Chart.js |
+| Back-end simulado | JSON Server |
 
-```
-catalogo_de_filmes/
-│
-├── .git/
-├── db/
-│   └── db.json
-│
-├── public/
-│   ├── assets/
-│   │   ├── css/
-│   │   ├── images/
-│   │   └── scripts/
-│   │       ├── app.js
-│   │       ├── auth.js
-│   │       ├── dashboard.js
-│   │       ├── favoritos.js
-│   │       ├── generos.js
-│   │       ├── graf.js
-│   │       ├── login.js
-│   │       ├── perfil.js
-│   │       └── resultados.js
-│   │
-│   ├── categoria.html
-│   ├── dashboard.html
-│   ├── detalhes.html
-│   ├── favoritos.html
-│   ├── generos.html
-│   ├── index.html
-│   ├── login.html
-│   ├── perfil.html
-│   └── resultados.html
-│
-├── .gitignore
-├── package.json
-└── README.md
-```
-
-## 🔑 Acesso ao Site
-
-O usuário só pode interagir com o site caso esteja logado. Pode usar uma das contas disponíveis abaixo ou criar uma nova:
-
-### 👤 Contas de Acesso
-
-- **Administrador:**  
-  Email: `admin@abc.com`  
-  Senha: `123`  
-  **Acessar o Dashboard:** O dashboard só se torna disponível para a conta do administrador, mesmo que seja acessado diretamente pela URL:  
-  `http://localhost:3000/dashboard.html`.
-
-- **Usuário Comum:**  
-  Email: `user@abc.com`  
-  Senha: `123`
-
-### 🚪 Deslogar da Conta Atual
-
-Para sair da conta utilizada na sessão atual, o usuário deve ir até a seção de **perfil** e clicar no botão vermelho **"Sair"**.
-
----
-
-## ⚙️ Requisitos para Rodar o Projeto Localmente
-
-Para que o site funcione corretamente em um ambiente local de desenvolvimento, é necessário que algumas condições sejam atendidas.
-
-### ✅ 1. Ter o Node.js Instalado
-
-O Node.js é uma plataforma que permite executar JavaScript fora do navegador. Ele é essencial para rodar o servidor de desenvolvimento e instalar dependências do projeto.
-
-- Faça o download da versão LTS em:  
-  [https://nodejs.org/](https://nodejs.org/)
-
-- Após instalar, verifique se tudo está funcionando com os comandos no terminal:
+## Como executar
 
 ```bash
-node -v
-npm -v
+git clone https://github.com/maria-brito15/catalogo-filmes.git
+cd catalogo-filmes
 ```
-
----
-
-### ✅ 2. Ter o npm (Node Package Manager)
-
-O `npm` geralmente é instalado junto com o Node.js. Ele é responsável por instalar e gerenciar os pacotes (dependências) do projeto.
-
----
-
-### ✅ 3. Instalar as Dependências do Projeto
-
-Após baixar ou clonar o projeto, abra o terminal na pasta do projeto e execute:
 
 ```bash
 npm install
-```
-
-Esse comando irá instalar todas as bibliotecas necessárias que estão listadas no arquivo `package.json`.
-
----
-
-### ✅ 4. Rodar o Projeto com `npm start`
-
-Depois de instalar as dependências, inicie o projeto com:
-
-```bash
 npm start
 ```
 
-Esse comando executará o servidor local e abrirá o site no navegador, geralmente em:
+O site fica em `http://localhost:3000`. É preciso entrar com uma conta: crie a sua ou use uma destas, que existem só para teste local:
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Administrador | `admin@abc.com` | `123` |
+| Usuário comum | `user@abc.com` | `123` |
+
+O painel em `/dashboard.html` só abre para o administrador.
+
+## Estrutura do projeto
 
 ```
-http://localhost:3000
+db/db.json            # filmes e usuários
+public/
+├── *.html            # páginas do site
+└── assets/
+    ├── css/
+    ├── images/
+    └── scripts/      # um arquivo por página ou função
 ```
+
+## Telas
+
+**Página inicial**
+
+![Página inicial](public/assets/images/prints/inicial/entrada.png)
+
+**Resultados da pesquisa**
+
+![Resultados da pesquisa](public/assets/images/prints/exemplo_pesquisa.png)
+
+**Detalhes do filme**
+
+![Detalhes do filme](public/assets/images/prints/detalhes.png)
+
+**Categorias**
+
+![Categorias](public/assets/images/prints/categorias/populares.png)
+
+**Filtro por gênero**
+
+![Filtro por gênero](public/assets/images/prints/genero_pesquisa/depois.png)
+
+**Favoritos**
+
+![Favoritos](public/assets/images/prints/favoritos.png)
+
+**Perfil**
+
+![Perfil](public/assets/images/prints/perfil.png)
+
+**Painel de administração**
+
+![Painel de administração](public/assets/images/prints/dashboard.png)
 
 ---
 
-Se você precisar de ajuda para configurar o ambiente ou personalizar o comportamento de acesso com base no tipo de usuário, entre em contato com a equipe de desenvolvimento ou consulte a documentação do projeto.
-
-## 📷 Prints da Tela com a Implementação
-
-### Página Inicial - *index.html*
-
-<img src="public/assets/images/prints/inicial/entrada.png">
-
-### Página de Resultados de Pesquisa - *resultados.html*
-
-<img src="public/assets/images/prints/exemplo_pesquisa.png">
-
-### Página de Detalhamento - *detalhes.html*
-
-<img src="public/assets/images/prints/detalhes.png">
-
-### Página de Categorias - *categoria.html*
-
-<img src="public/assets/images/prints/categorias/populares.png">
-
-### Página de Filtro por Gênero - *generos.html*
-
-<img src="public/assets/images/prints/genero_pesquisa/depois.png">
-
-### Página de Perfil - *perfil.html*
-
-<img src="public/assets/images/prints/perfil.png">
-
-### Página de Favoritos - *favoritos.html*
-
-<img src="public/assets/images/prints/favoritos.png">
-
-### Página de Dashboard Admin - *dashboard.html*
-
-<img src="public/assets/images/prints/dashboard.png">
+Desenvolvido por [Maria Brito](https://mariabdev.netlify.app/)
